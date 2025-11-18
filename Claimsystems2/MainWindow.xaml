@@ -1,0 +1,104 @@
+﻿<Window x:Class="Claimsystem2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Claim System" Height="720" Width="1000">
+    <DockPanel Margin="8">
+        <!-- Login / User Info -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,8">
+            <TextBlock VerticalAlignment="Center" Margin="0,0,8,0" Text="User:" />
+            <TextBlock x:Name="txtCurrentUser" VerticalAlignment="Center" FontWeight="Bold" />
+            <Button x:Name="btnLogout" Content="Logout" Margin="12,0,0,0" Click="BtnLogout_Click" Visibility="Collapsed"/>
+        </StackPanel>
+
+        <!-- Main Grid -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Login Panel -->
+            <GroupBox Header="Login" Grid.Row="0" Margin="0,0,0,8">
+                <StackPanel Orientation="Horizontal" Margin="8">
+                    <Label Content="Username" VerticalAlignment="Center"/>
+                    <TextBox x:Name="txtUsername" Width="140" Margin="6,0"/>
+                    <Label Content="Password" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    <PasswordBox x:Name="txtPassword" Width="140" Margin="6,0"/>
+                    <Button Content="Login" Click="BtnLogin_Click" Margin="12,0"/>
+                    <TextBlock x:Name="txtLoginMessage" VerticalAlignment="Center" Foreground="Red" Margin="12,0"/>
+                </StackPanel>
+            </GroupBox>
+
+            <!-- Submission Panel -->
+            <GroupBox Header="Submit Claim" Grid.Row="1" Margin="0,0,0,8">
+                <Grid Margin="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0">
+                        <Label Content="Lecturer Name"/>
+                        <TextBox x:Name="txtLecturerName" />
+                        <Label Content="Hours Worked" Margin="0,8,0,0"/>
+                        <TextBox x:Name="txtHoursWorked" />
+                        <Label Content="Hourly Rate" Margin="0,8,0,0"/>
+                        <TextBox x:Name="txtHourlyRate" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                        <Label Content="Notes"/>
+                        <TextBox x:Name="txtNotes" Height="72" TextWrapping="Wrap"/>
+                        <Label Content="Supporting Document" Margin="0,8,0,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="txtFilePath" VerticalAlignment="Center" Text="No file selected" Width="220"/>
+                            <Button Content="Browse..." Click="UploadFile_Click" Margin="8,0"/>
+                        </StackPanel>
+                        <Button Content="Submit Claim" Click="SubmitClaim_Click" Width="140" Margin="0,8,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Right" Margin="12,0,0,0">
+                        <TextBlock Text="Rules / Status" FontWeight="Bold" />
+                        <TextBlock x:Name="txtRules" Width="220" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <!-- DataGrid -->
+            <GroupBox Header="Claims" Grid.Row="2">
+                <Grid Margin="8">
+                    <DataGrid x:Name="dgClaims" AutoGenerateColumns="False" IsReadOnly="True" ItemsSource="{Binding Claims}" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="130"/>
+                            <DataGridTextColumn Header="Lecturer" Binding="{Binding LecturerName}" Width="120"/>
+                            <DataGridTextColumn Header="Hours" Binding="{Binding HoursWorked}" Width="70"/>
+                            <DataGridTextColumn Header="Rate" Binding="{Binding HourlyRate}" Width="80"/>
+                            <DataGridTextColumn Header="Total" Binding="{Binding TotalAmount}" Width="90"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="140"/>
+                            <DataGridTextColumn Header="Date" Binding="{Binding DateSubmitted}" Width="140"/>
+                            <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+                            <DataGridTemplateColumn Header="Actions" Width="220">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button Content="Open" Click="OpenFile_Click" Margin="4,0"
+                                                    Tag="{Binding StoredFilePath}" />
+                                            <Button Content="Approve" Click="ApproveRow_Click" Margin="4,0"
+                                                    Tag="{Binding}" x:Name="btnApprove"/>
+                                            <Button Content="Reject" Click="RejectRow_Click" Margin="4,0"
+                                                    Tag="{Binding}" x:Name="btnReject"/>
+                                            <Button Content="History" Click="ViewHistory_Click" Margin="4,0"
+                                                    Tag="{Binding}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </GroupBox>
+        </Grid>
+    </DockPanel>
+</Window>
